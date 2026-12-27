@@ -11,7 +11,6 @@ lb config \
   --architectures i386 \
   --linux-flavours 686-pae \
   --archive-areas "main contrib non-free non-free-firmware" \
-  --debian-installer live \
   --binary-images iso-hybrid \
   --iso-volume NetOS
 
@@ -25,7 +24,7 @@ network-manager
 pulseaudio pavucontrol xfce4-power-manager
 firmware-linux firmware-brcm80211 firmware-atheros firmware-realtek
 firmware-b43-installer b43-fwcutter
-debian-installer-launcher sudo
+calamares calamares-settings-debian sudo
 EOF
 
 # Video settings tuned for the Atom processor
@@ -68,6 +67,11 @@ class Library(Gtk.Window):
                               ("Files", self.files), ("Wi-Fi", self.wifi), ("Shut down", self.off)):
             button = Gtk.Button(label=label)
             button.connect("clicked", action)
+            bar.pack_start(button, True, True, 0)
+
+        if os.path.exists("/run/live/medium"):
+            button = Gtk.Button(label="Install")
+            button.connect("clicked", lambda *a: subprocess.Popen(["install-debian"]))
             bar.pack_start(button, True, True, 0)
 
         self.search = Gtk.SearchEntry(placeholder_text="Search")

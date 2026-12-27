@@ -19,7 +19,7 @@ mkdir -p config/package-lists config/includes.chroot/etc/mpv config/includes.chr
 
 cat > config/package-lists/netos.list.chroot <<'EOF'
 xorg xserver-xorg-video-intel lightdm openbox
-pcmanfm lxterminal mpv ffmpeg gvfs udisks2
+pcmanfm lxterminal mpv ffmpeg gvfs gvfs-backends gvfs-fuse smbclient udisks2
 python3-gi gir1.2-gtk-3.0
 network-manager
 pulseaudio pavucontrol xfce4-power-manager
@@ -65,7 +65,7 @@ class Library(Gtk.Window):
         bar = Gtk.Box(spacing=6)
         for label, action in (("Play", self.play), ("Add video", self.add_files),
                               ("Add folder", self.add_folder), ("Remove", self.remove),
-                              ("Files", self.files), ("Shut down", self.off)):
+                              ("Files", self.files), ("Wi-Fi", self.wifi), ("Shut down", self.off)):
             button = Gtk.Button(label=label)
             button.connect("clicked", action)
             bar.pack_start(button, True, True, 0)
@@ -134,6 +134,9 @@ class Library(Gtk.Window):
 
     def off(self, *a):
         subprocess.Popen(["systemctl", "poweroff"])
+
+    def wifi(self, *a):
+        subprocess.Popen(["lxterminal", "-e", "nmtui"])
 
     def files(self, *a):
         subprocess.Popen(["pcmanfm", os.path.expanduser("~")])

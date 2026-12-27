@@ -1,0 +1,17 @@
+name: Build NetOS
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:bookworm
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash build-netos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NetOS-usb-image
+          path: netos/*.iso
+          if-no-files-found: error
